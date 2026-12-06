@@ -1,0 +1,39 @@
+# Build artifacts
+/horizon-muos-main/target/
+**/__pycache__/
+*.py[cod]
+/.venv/
+/.local/
+
+# Release archives
+*.zip
+*.tar.gz
+*.7z
+
+# Compiled R36S binaries (distributed via GitHub Releases, not git history)
+/dist_r36s/horizon/bin/horizon-client
+/dist_r36s/horizon/bin/horizon-ctl
+/dist_r36s/horizon/bin/horizon-prepare
+/horizon-muos-main/bins_arm64/horizon-client
+/horizon-muos-main/bins_arm64/horizon-ctl
+/horizon-muos-main/bins_arm64/horizon-prepare
+
+# Mojang proprietary assets & runtime data (never commit)
+/dist_r36s/horizon/resources.squashfs
+/dist_r36s/horizon/resources/
+/dist_r36s/horizon/saves/
+/dist_r36s/horizon/logs/
+/dist_r36s/horizon/resourcepacks/
+/dist_r36s/horizon/horizon-mods/
+*.jar
+*.class
+/assets/
+/decompiled/
+/minecraft/
+/saves/
+/logs/
+/backups/
+/screenshots/
+/crash-reports/
+/.horizon-cache/
+.DS_Store

@@ -1,0 +1,9 @@
+# Horizon (Minecraft Rust Edition) - PortMaster gptokeyb exit-only config for R36S
+# Native gamepad support is enabled in horizon-controller.txt (`enabled:true`),
+# so Horizon reads GO-Super Gamepad directly (Bedrock-style menus, OSK, analog move/look).
+# Keeping all keys/sticks unmapped here prevents double inputs and cursor/focus flickering,
+# while preserving PortMaster's Hotkey (Fn/Select) + Start quit combination.
+
+deadzone = 1500
+deadzone_mode = axial
+deadzone_triggers = 3000

@@ -1,0 +1,49 @@
+name: Build R36S (dArkOSRE Debian Trixie aarch64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.cargo/config.toml'
+      - 'build_r36s_aarch64.sh'
+
+jobs:
+  build-r36s:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install aarch64 cross-compilation sysroot (Debian/Ubuntu multiarch)
+        run: |
+          sudo dpkg --add-architecture arm64
+          sudo sed -i 's/Types: deb/Types: deb/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          sudo tee /etc/apt/sources.list.d/arm64-ports.list >/dev/null << 'EOF'
+          deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe
+          deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe
+          EOF
+          sudo sed -i 's/^URIs:/Architectures: amd64\nURIs:/g' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+          sudo apt-get update
+          sudo apt-get install -y \
+            gcc-aarch64-linux-gnu g++-aarch64-linux-gnu pkg-config \
+            libasound2-dev:arm64 libudev-dev:arm64
+
+      - name: Install Rust toolchain (aarch64-unknown-linux-gnu)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+
+      - name: Build Horizon for R36S (Cortex-A35, LTO fat)
+        run: |
+          chmod +x build_r36s_aarch64.sh
+          ./build_r36s_aarch64.sh
+
+      - name: Upload R36S binaries artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-r36s-aarch64-bin
+          path: ../dist_r36s/horizon/bin/
