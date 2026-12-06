@@ -14,10 +14,6 @@ This project is a community fork/port built on top of:
 - **Handheld Base**: `horizon-muos` (Allwinner H700 / muOS community port)
 - **License**: [MIT License](LICENSE)
 
-### Contributors
-- **rekillK** — R36S / dArkOSRE port, hardware testing, config tuning, and release packaging
-- **Antigravity** — AI pair-programmer (ARM64/GLES debugging, DRM/vsync & controller fixes, shader/meshing tuning)
-
 > [!IMPORTANT]
 > **Legal Notice & Disclaimer**
 >
