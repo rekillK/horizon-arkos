@@ -11,7 +11,7 @@
 This project is a community fork/port built on top of:
 
 - **Upstream Engine**: [Horizon — The game you know, rebuilt in Rust](https://github.com/horizon-rust/horizon) by [Ludovic Marie (@ludovic111)](https://github.com/ludovic111)
-- **Handheld Base**: `horizon-muos` (Allwinner H700 / muOS community port)
+- **Handheld Base**: [horizon-muos](https://github.com/gamecorner-033/horizon-muos) (Allwinner H700 / muOS community port)
 - **License**: [MIT License](LICENSE)
 
 > [!IMPORTANT]
