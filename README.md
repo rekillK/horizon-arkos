@@ -32,17 +32,11 @@ This project is a community fork/port built on top of:
 
 ## What Was Done for R36S / dArkOSRE
 
-- **Display & VSync Stability**: Switched default swapchain to `PresentMode::Fifo` (`enableVsync:true`) to eliminate Weston/DRM async page-flipping screen flicker.
-- **Controller & Menu Fixes**:
-  - Restored Horizon's native Focus/Crosshair gamepad menu navigation and fixed `gilrs` reading `SDL_GAMECONTROLLERCONFIG_FILE`.
-  - Disabled `gptokeyb` by default (`HORIZON_USE_GPTOKEYB=0`) and skipped redundant hardware cursor updates while in gamepad mode so the cursor doesn't fight Weston.
-  - Configured `glyphs:nintendo` (`nintendoLetters:false`) so on-screen prompts match the R36S physical **BAXY** face-button layout without remapping positions.
-  - Added `Select + Start` clean save & exit chord on `aarch64`.
-- **Graphics & Potato Defaults**:
-  - Defaulted `aarch64` Potato preset to 50% internal resolution (`320×240` scaled to `640×480`), 2-chunk render/simulation distance, 1 chunk update/frame, 16 MiB texture budget, and disabled animated textures/clouds/AO/weather.
-  - Disabled greedy meshing (`HORIZON_GREEDY_MESH=off`) and enabled `mipmapLevels:4` to eliminate ground UV seams and shimmering when moving the camera on Mali-G31 GLES.
-- **Audio CPU Spin Fix**: Enabled `HORIZON_NO_AUDIO=1` by default in `Horizon.sh` to prevent an ALSA `POLLERR` spin loop on R36S.
-- **Clean Boot Screen**: Removed background console log overlay on startup and added `port by rekillK` attribution on the splash screen.
+- **ArkOS / dArkOSRE PortMaster Integration**: Adapted launch scripts (`Horizon.sh`), `aarch64` Cortex-A35 build flags, and `libEGL`/`libGLESv2` environment for Rockchip RK3326 + Mali-G31 (`r13p0`).
+- **Display & VSync Stability**: Switched default swapchain to `PresentMode::Fifo` (`enableVsync:true`) to eliminate Weston/DRM screen flicker.
+- **Controller & Menu Fixes**: Fixed `gilrs` reading `SDL_GAMECONTROLLERCONFIG_FILE`, disabled `gptokeyb` by default, set `glyphs:nintendo` (`nintendoLetters:false`) for the R36S **BAXY** layout, and added `Select + Start` clean save & exit.
+- **Potato Graphics & Shimmer Fix**: Tuned `aarch64` Potato defaults (50% resolution scale, 2-chunk render/simulation distance, 16 MiB texture budget), disabled greedy meshing (`HORIZON_GREEDY_MESH=off`), and enabled `mipmapLevels:4` to fix ground shimmering on Mali-G31.
+- **Audio Spin Fix**: Enabled `HORIZON_NO_AUDIO=1` by default to prevent an ALSA `POLLERR` CPU spin loop on R36S.
 
 ---
 
